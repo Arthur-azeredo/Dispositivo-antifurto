@@ -1,0 +1,265 @@
+
+%% ------------- English version ---------------
+\documentclass[english]{sbrt}
+\usepackage{newtxtext}
+\usepackage[english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[hidelinks]{hyperref}
+\usepackage{orcidlink}
+\newtheorem{theorem}{Theorem}
+\usepackage{todonotes}%[disable]
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subcaption}
+\newcommand\rigel[1]{\todo[color=green, inline]{\textbf{Rigel}: #1}}
+%% ---------------------------------------------
+
+\begin{document}
+
+\title{Dispositivo Anti-furto Embarcado}
+\author{Arthur Silva Azeredo, Breno Huf, Enzo Zambrotti, Laura Calleja, and Rigel P. Fernandes$^{\orcidlink{0000-0001-5269-2342}}$, and Clayton J. A. Silva.
+%\thanks{Arthur Silva Azeredo, Breno Huf, Enzo Zambrotti, Laura Calleja, and Rigel P. Fernandes, and Clayton J. A. Silva are affiliated with the Computer and the Software Engineering programs at the (Centro Universitário IBMEC, Rio de Janeiro, Brazil). Emails:
+{\tt arthurazeredo8@gmail.com},
+{\tt brenohuf15@gmail.com},
+{\tt enzozambrotti@gmail.com},
+{\tt lauracgn28@gmail.com},
+{\tt rigelfernandes@gmail.com},
+{\tt clayton.silva@ibmec.edu.br}.
+}
+
+
+
+\maketitle
+
+\markboth{XLIII BRAZILIAN SYMPOSIUM ON TELECOMMUNICATIONS AND SIGNAL PROCESSING - SBrT 2025, SEPTEMBER 29TH TO OCTOBER 2ND, NATAL, RN}{}
+\rigel{AC Semana 1: Elaborar um título provisório e atualizar o nome dos integrantes do grupo (localizados acima desse comentário)}
+\rigel{Onde está o título atualizado, nome dos autores do Projeto atualizados, parágrafos criados e as referências utilizadas}
+\begin{abstract}
+O objetivo deste projeto é projetar um sistema antifurto inteligente. O sistema utiliza a conexão bluetooth para manter uma ligação com o dispositivo. Quando o sistema está ativado e sofre a perda de conexão por distância, o dispositivo interpreta o evento como uma tentativa de furto e aciona um alarme. O usuário pode desativar o alarme utilizando um cartão RFID, garantindo que o sistema esteja ativo apenas quando desejado. O sistema detecta que a foi uma perda de conexão por distância depois de 10 metros.
+
+\end{abstract}
+
+\begin{keywords}
+Antifurto, Alarme, Sistemas Embarcados, Reed Switch, SBrT 2025.
+\end{keywords}
+
+\section{Introduction}
+
+\rigel{AC Semana 4: Elaborar dois parágrafos que contextualizam seu trabalho, conforme instruções da AC Semana 4. Cada parágrafo deverá ter duas referências cada}
+As preocupações com a segurança patrimonial cresceram significativamente nas últimas décadas, especialmente em grandes centros urbanos e ambientes públicos, como universidades, locais de trabalho, sistemas de transporte, academias e eventos.
+
+Objetos de uso pessoal, como bolsas, malas, mochilas, armários e até equipamentos de trabalho, tornaram-se cada vez mais vulneráveis a furtos, o que tem impulsionado a demanda por soluções de proteção que sejam práticas, acessíveis e eficientes. 
+
+Although there are some anti-theft devices available on the market, many of these solutions are designed for specific applications, involve high costs, are bulky, or require complex infrastructure for installation and maintenance~\cite{omer2020real}. As a result, they are often unsuitable for users who seek simple, portable, and adaptable solutions for different contexts.
+
+\rigel{AC Semana 2: O parágrafo abaixo inicia uma revisão da literatura, ou seja, apresentar os trabalhos relacionados ao que está sendo proposto nesse manuscrito. Caso necessário, adapte o título provisório}
+
+O desenvolvimento de sistemas embarcados voltados à segurança tem priorizado a integração de sensores de baixo custo com conectividade em tempo real para mitigação de furtos. Segundo a abordagem de Kumar et al. \cite{kumar2023anti}, a utilização de microcontroladores integrados a módulos GPS e GSM permite não apenas a interrupção remota de sistemas de ignição, mas também o rastreamento geográfico preciso. Complementarmente, o trabalho de Ramadhan et al. \cite{ramadhan2024smart} destaca a eficiência do uso de sensores acelerômetros para a detecção precoce de movimento não autorizado. Por fim, Zhao et al. \cite{zhao2025biometric} exploram a implementação de algoritmos de autenticação biométrica em hardware embarcado, reforçando que a camada de software é crucial para impedir o acesso de usuários não autorizados.
+
+\rigel{AC Semana 4: se for necessário, revise os parágrafos da revisão de literatura... (por exemplo, em caso de mudança de título do projeto)}
+In this context, advances in the Internet of Things (IoT) and embedded systems offer new possibilities for the development of intelligent security solutions. IoT enables the integration of sensors, microcontrollers, and communication protocols, allowing for real-time monitoring and remote user notifications~\cite{al2015internet,kodali2016iot}. Additionally, the miniaturization of electronic components and the widespread availability of platforms such as the ESP8266 make it possible to build portable, cost-effective, and easy-to-deploy systems.
+
+\rigel{AC Semana 3: O parágrafo abaixo continua a revisão da literatura, ou seja, apresentar mais trabalhos relacionados ao que está sendo proposto nesse manuscrito. Caso necessário, adapte o título provisório
+Verifiquem as referências dos alunos do Ibmec e cite-as caso seja oportuno}
+
+Similar solutions have been explored in the literature. The study in~\cite{mustika2023development} demonstrates the feasibility of embedded systems that combine RFID, magnetic sensors, and alert notifications through social media platforms such as Telegram. 
+The work proposed in~\cite{saranya2024intelligent}, advocates the use of an IoT-based solution to improve road safety and reduce traffic accidents.
+The system integrates multiple sensors (GPS, infrared, reed switch and alcohol detection sensors) into a vehicle onboard module that interacts with the road infrastructure through ESP32 microcontrollers.
+The work in~\cite{neftissov2024development}, explores the creation of a modular relay protection system designed with open architecture and Industrial IoT integration.
+The study addresses the limitations of proprietary relay systems, which hinder module replacement and adaptability.
+The proposed solution uses reed switches, ESP32 microcontrollers, and open communication protocols to build a flexible, low-cost, and interoperable device with applications to power protection infrastructures.
+
+
+
+The development of portable security systems has become increasingly important due to the rise in theft in public environments. In this context, backpacks are often used to carry personal belongings and valuable equipment, making them common targets for theft. To mitigate this problem, an electronic system was proposed that can emit an audible alert whenever there is an attempt to open the backpack without authorization. This system aims to increase user safety during travel or in crowded places by using sensors capable of detecting the manipulation of the backpack’s fasteners \cite{Basak2024}.
+
+The operation of the system is based on an electronic circuit composed of touch sensors, 555 timer integrated circuits, an oscillator, and a buzzer responsible for generating the alarm sound. When the sensors detect contact or an attempt to open the zipper of the backpack, the circuit is activated and the buzzer emits an audible alert. This mechanism allows the user to immediately notice any unauthorized access attempt, enabling a quick reaction to protect their belongings \cite{Mohapatra2023}.
+
+During the development of the project, the circuit was designed and simulated using the Proteus Professional platform, which is widely used for testing and validating electronic circuits. The results obtained demonstrated that the system operates efficiently and can be implemented using relatively simple and low-cost components. Therefore, the project shows how applied electronics can contribute to practical security solutions in everyday life, offering a technological alternative for protecting personal belongings \cite{Basak2024}.
+
+
+
+
+
+
+
+
+\rigel{AC Semana 5: Elaborar o penúltimo parágrafo que descreve a proposta do artigo e contribuições
+
+Verifiquem as referências dos alunos do Ibmec e cite-as caso seja oportuno}
+In this project, we propose a generic anti-theft system that can be adapted to various scenarios, such as backpacks, handbags, drawers, lockers, and other personal storage compartments. Although the system was developed with a backpack use case in mind, its architecture is flexible and applicable to a wide range of situations. The solution uses a \textit{reed switch} positioned near the closure to detect unauthorized openings. This event is processed by an ESP8266 microcontroller, which sends a real-time alert via the MQTT protocol to a remote device, while simultaneously activating a red LED and a buzzer for local signaling. An RFID module is also included, allowing authorized users to discreetly disable the alarm and prevent false positives.
+
+\rigel{AC Semana 5: Elaborar o  último parágrafo da introdução (que é a visita guiada), nesse parágrafo sintetize para o leitor o que cada seção tratará, como o exemplo abaixo:
+“The rest of this work is organized as follows. Section II examines the computer-vision-based liveness monitoring system, while Section III details the system’s implementation. We then analyze the system’s performance in liveness detection and discuss encountered issues in Section IV, and Section V concludes the work.”}
+The rest of this work is organized as follows. Section~\ref{sec: II} gives an insight on anti-theft systems, focusing on reed switches and the MQTT protocol, while Section~\ref{sec: III} details the system’s implementation. Section~\ref{sec: IV} describes the results found, and Section~\ref{sec: V} concludes the work.
+
+\rigel{AC Semana 5: Elaborar outline do artigo (criar apenas o esqueleto do artigo - nomes das seções), e.g., seção descrição do sistema, método proposto, resultados e conclusões. Para isso utilize como referência as 10 referências já visitadas sobre o problema que se está estudando (tome como base esse manuscrito que foi elaborado por outros estudantes do Ibmec e que foi submetido e aceito para publicação).}
+\rigel{AC Semana 6: Apresente os sensores e/ou microcontroladores e, possivelmente, os protocolos de comunicação utilizados. Inclua uma referência que apresente cada um desses componentes (pode ser referências já utilizadas previamente na seção de introdução) que deverão dar suporte a essa descrição.}
+\section{Anti-Theft Systems}
+\label{sec: II}
+
+Anti-theft systems are widely employed in various contexts, such as vehicle security, protection of doors and windows, and more recently, for personal belongings like backpacks and suitcases. These systems range from simple solutions using audible alarms to more sophisticated ones incorporating sensors and remote connectivity. The main types of anti-theft systems include:
+(1) Conventional audible alarms: trigger loud sounds when suspicious movement or unauthorized access is detected.
+(2) Magnetic sensors (reed switches): detect the separation between two parts (e.g., lid and base), commonly used in doors and windows.
+(3) Motion sensors (PIR): identify movement within monitored areas and are commonly used in residential environments.
+(4) RFID or smart tag systems: recognize authorized users and manage access control.
+(5) IoT-based solutions (Wi-Fi, Bluetooth, LoRa, MQTT): send real-time alerts to remote devices, enabling monitoring via internet-connected applications~\cite{ramadhani2023design}.
+(6) GPS-based systems: primarily used for tracking vehicles or valuable items, providing location data in case of theft.
+
+% \begin{itemize}
+%   \item \textbf{Conventional audible alarms:} trigger loud sounds when suspicious movement or unauthorized access is detected.
+%   \item \textbf{Magnetic sensors (reed switches):} detect the separation between two parts (e.g., lid and base), commonly used in doors and windows.
+%   \item \textbf{Motion sensors (PIR):} identify movement within monitored areas and are commonly used in residential environments.
+%   \item \textbf{RFID or smart tag systems:} recognize authorized users and manage access control.
+%   \item \textbf{IoT-based solutions (Wi-Fi, Bluetooth, LoRa, MQTT):} send real-time alerts to remote devices, enabling monitoring via internet-connected applications~\cite{ramadhani2023design}.
+%   \item \textbf{GPS-based systems:} primarily used for tracking vehicles or valuable items, providing location data in case of theft.
+% \end{itemize}
+
+\subsection{Reed switch}
+The reed switch is a special type of electrical switch that operates using magnetic forces instead of direct physical contact to open or close an electrical circuit. It functions in two states: one when the magnet is close and the switch is closed, and the other when the magnet moves away, causing the switch to open.
+
+The switch consists of two ferromagnetic blades enclosed in a small glass tube. When a magnet approaches, the blades attract and close the circuit. When the magnet is removed, the blades separate and the circuit opens.
+
+Reed switches integrated with microcontrollers are frequently employed in low-cost residential security systems, particularly as sensors for doors and windows. Their key advantages include extremely low power consumption, high durability under environmental exposure, and zero mechanical wear due to the absence of direct physical contact~\cite{nguyen2018low}.
+
+\subsection{MQTT Protocol}
+MQTT (Message Queuing Telemetry Transport) is a lightweight communication protocol designed for low-bandwidth and high-latency environments, widely used in IoT applications. Unlike HTTP, which is optimized for web browsing, MQTT is ideal for asynchronous communication between devices, such as smart lights and motion sensors.
+
+In this project, MQTT is used to send real-time notifications to the user when the backpack is opened, enabling prompt response. Its low overhead and efficient publish/subscribe model make it well-suited for embedded systems focused on security and responsiveness.
+
+\rigel{
+AC Semana 7: Elaborar a seção III que deverá tratar sobre o método proposto:
+
+(1) Apresente, em detalhes, o funcionamento do sistema desenvolvido. Como nessa seção estão as contribuições do grupo, não é necessário inserir referências que dêem suporte;
+
+(2) Elabore um diagrama que facilite a compreensão do método (use o LucidChart por exemplo, exporte o diagrama como PDF para manter a boa resolução no artigo, cuidado com os espaços em branco que podem sobrar às margens do diagrama (no momento de exportar como PDF faça um recorte personalizado para tirar as margens em branco indesejáveis).
+
+De forma alternativa (ou adicionalmente), o grupo poderá gerar um pseudocódigo para mostrar como o sistema funciona (passos principais do método proposto);
+
+(3) Um parágrafo deverá ser escrito e deverá referenciar o diagrama criado na seção III Método. Explique o diagrama criado ao leitor.
+(4) Outro parágrafo deverá ser escrito e referenciar uma foto do protótipo. Explique o que está na foto ao leitor.
+}
+\section{The Method}
+\label{sec: III}
+To develop an efficient and low-cost solution for preventing the theft of personal belongings, a system based on magnetic sensors and MQTT communication was designed. This section outlines the methodology adopted to conceive and implement the system, detailing both the operational logic and the construction of the physical prototype.
+
+The approach integrates simple sensors—such as reed switches and RFID—with embedded connectivity technology via the ESP8266 module, enabling real-time notifications and RFID-based control. The following subsections describe the system operation and the prototype configuration.
+
+\subsection{Proposed System}
+The system is designed to detect potential theft by identifying unauthorized opennigs.
+Although the current implementation targets backpacks, the system can be adapted for other applications such as doors and drawers.
+In this setup, a magnet is placed on one side of the zipper and a reed switch on the other.
+When the zipper is opened, the magnet moves away from the switch, triggering a notification via MQTT and activating a buzzer.
+The system is armed and disarmed using an RFID card held by the authorized user.
+
+\subsection{Prototype}
+
+\begin{figure}
+  \centering
+  \includegraphics[angle=270, scale=0.21]{pics/sistema.jpg}
+  \caption{Image of the assembled prototype.}
+  \label{fig: prototype}
+\end{figure}
+
+\autoref{fig: prototype} depicts the prototype that is composed of the following components:
+1x Reed switch (magnetic sensor),
+1x Small permanent magnet,
+1x Red LED,
+1x Blue LED,
+1x 220$\Omega$ resistor,
+1x Buzzer,
+1x Breadboard,
+1x ESP8266 microcontroller,
+1x RFID-RC522 module,
+1x RFID card,
+Jumper wires,
+USB power supply
+
+As the system is activated using the RFID card, the blue LED turns on, indicating that the system is armed.
+With the magnet close to the reed switch, the red LED remains off, meaning the circuit is closed.
+If the magnet is moved away from the reed switch, the red LED turns on, indicating the backpack has been opened, the buzzer is triggered, and an MQTT message is sent to the broker.
+To disarm the system, the user must present the RFID card again, which turns off the blue LED and sends a disarm notification to the broker.
+
+The microcontroller's embedded C code for the system comprises 157 lines. Based on current Brazilian market prices for the prototype components, including a 3.7V LiPo battery, the estimated system cost ranges from US20toUS45.
+
+For prolonged operation, the ESP8266—the system's primary power consumer—utilizes two distinct modes: active and Deep Sleep. In active mode, particularly when Wi-Fi is enabled, current consumption ranges from 80mA to 150mA. Conversely, Deep Sleep mode offers significantly reduced power draw, consuming approximately 20µA (0.02mA). In a practical scenario where the system remains active for 12 continuous hours (e.g., when the user is away from home) and then transitions to Deep Sleep for the subsequent 12 hours, a 3.7V, 2000mAh LiPo battery is estimated to power the system for approximately 2.5 days.
+
+\subsection{Interface}
+
+To enable direct communication with the user, a graphical user interface was developed using JavaScript, allowing real-time monitoring of the device's status.
+\autoref{fig: front-end interface} shows the interface that enables users to activate or deactivate the system without requiring the RFID card, provides immediate alerts when a security breach is detected, and displays a comprehensive log of violations, including the date and time of each unauthorized attempt to open the backpack. Additionally, the system offers an option to export the violation history for further analysis, thereby enhancing its practical utility and contributing to more rigorous monitoring of security events.
+
+\begin{figure}[h]
+  \centering
+  \begin{subfigure}{0.42\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{pics/sist_ativado.png}
+    \caption{Software interface when the system is activated.}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.42\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{pics/sist_violado.jpg}
+    \caption{Software interface when the system is violated.}
+  \end{subfigure}
+  \caption{Software interface for the prototype.}
+  \label{fig: front-end interface}
+\end{figure}
+
+\rigel{AC Semana 8:
+Nesse momento já teremos a seção Introdução, a seção II e a Seção III que trata do método que o grupo propõe.
+Atividade relativa a parte escrita: Elaborar a seção IV que deverá tratar sobre os resultados experimentais:
+
+(1) Apresente, em detalhes, os resultados qualitativos e quantitativos obtidos até o momento. No mínimo resultados qualitativos.
+
+(2) Elabore o Abstract e Conclusions.}
+\section{Results}
+\label{sec: IV}
+To evaluate the system's performance, two types of tests were conducted. The first test aimed to determine the minimum distance between the magnet and the reed switch required to trigger a change in the circuit state.
+It was observed that when the reed switch is initially closed, it opens as the magnet is moved approximately 2~cm away, as shown in~\autoref{fig:reed_completo} (a).
+Conversely, when the circuit is open, it closes when the magnet is brought to approximately 1.5~cm from the sensor (\autoref{fig:reed_completo} (b)).
+These values indicate a slight difference in sensitivity between the opening and closing states, which may be attributed to magnetic hysteresis in the reed switch behavior.
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}{0.18\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{pics/2cm.jpg}
+    \label{fig:reed_abertura}
+    \caption{}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.18\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{pics/15cm.jpg}
+    \label{fig:reed_fechamento}
+    \caption{}
+  \end{subfigure}
+  \caption{Behavior of the reed switch at different distances from the magnet.}
+  \label{fig:reed_completo}
+\end{figure}
+
+\rigel{AC Semana 9: Continuar na elaboração da seção IV que deverá tratar sobre os resultados experimentais:
+
+(1) Introduza na Seção IV (Results), em detalhes, os resultados quantitativos obtidos (além de resultados qualitativos já conseguidos).
+
+(2) Refine o abstract. Na última linha do abstract devemos inserir algum resultado que seja interessante para o leitor e que represente algum aspecto considerado como a maior contribuição do grupo
+
+(3) Refine a seção Conclusions. Insira resultados que resumam a avaliação do sistema embarcado proposto.
+}
+
+\section{Conclusion}
+\label{sec: V}
+
+While this anti-theft solution offers a low-cost approach, its practical application is limited; it isn't a  guaranteed daily defense. For instance, the monitored object could easily be removed from the owner's line of sight, or even opened by other means (like a backpack being sliced), rendering any notification irrelevant. Nevertheless, this work serves as a valuable foundational model for future improvements and presents a budget-friendly solution applicable in specific, though not all, scenarios.
+
+This project demonstrated the viability of an embedded anti-theft system using low-cost components such as reed switches, RFID, and the ESP8266 microcontroller, integrated with the MQTT protocol for real-time notifications.
+The tests confirmed that the system is capable of reliably detecting unauthorized access and triggering audible and visual alarms.
+Additional improvements include circuit miniaturization, the integration of more precise sensors, and adaptation to commercial backpack designs.
+Overall, the project presents a promising step toward a portable, intelligent, and adaptable personal security solution suitable for various everyday scenarios.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+
+\end{document}

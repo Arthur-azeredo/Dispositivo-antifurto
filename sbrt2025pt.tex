@@ -1,0 +1,171 @@
+
+%% ------------- English version ---------------
+\documentclass[english]{sbrt}
+\usepackage{newtxtext}
+\usepackage[english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[hidelinks]{hyperref}
+\usepackage{orcidlink}
+\newtheorem{theorem}{Theorem}
+\usepackage{todonotes}%[disable]
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subcaption}
+\newcommand\rigel[1]{\todo[color=green, inline]{\textbf{Rigel}: #1}}
+%% ---------------------------------------------
+
+\begin{document}
+
+\title{Embedded Systems-Based Anti-Theft Alarm for Backpacks}
+
+\author{Paula Luiza Rocha de Oliveira, Guilherme Pinto Weil Bastos, Gabriel Lacerda da Fontoura, Maria Giulia Pessanha, William Fagundes, and Rigel P. Fernandes~\orcidlink{0000-0001-5269-2342}
+%\thanks{Name1 Surname1, Department1, IBMEC, Rio de Janeiro, Rio de Janeiro, e-mail: xxxxx@yyyyy.zzzzz.br; Name2 Surname2, Department2, University2, City2-state2, e-mail: xxxxx@yyyyy.zzzzz.br. This work was partially supported by XXXXXXX (XX/XXXXX-X).}
+}
+
+\maketitle
+
+\markboth{XLIII BRAZILIAN SYMPOSIUM ON TELECOMMUNICATIONS AND SIGNAL PROCESSING - SBrT 2025, SEPTEMBER 29TH TO OCTOBER 2ND, NATAL, RN}{}
+
+
+\begin{abstract}
+O objetivo deste projeto é idealizar um sistema anti-furto inteligente para mochilas. Ele usará um sensor magnético para detectar se a mochila está sendo aberta. Quando o zíper é movido, o sistema entende que a mochila foi aberta e dispara um alarme. O dono da mochila pode desativar o alarme com um botão secreto, garantindo que o alarme só fique ativado quando o mesmo desejar
+\end{abstract}
+
+\begin{keywords}
+Anti-Theft, Alarm, Embedded Systems, Internet of Things, MQTT, Reed Switch, SBrT~2025.
+\end{keywords}
+
+\section{Introduction}
+
+O desenvolvimento de sistemas embarcados voltados à segurança tem priorizado a integração de sensores de baixo custo com conectividade em tempo real para mitigação de furtos. Segundo a abordagem de Kumar et al. \cite{kumar2023anti}, a utilização de microcontroladores integrados a módulos GPS e GSM permite não apenas a interrupção remota de sistemas de ignição, mas também o rastreamento geográfico preciso. Complementarmente, o trabalho de Ramadhan et al. \cite{ramadhan2024smart} destaca a eficiência do uso de sensores acelerômetros para a detecção precoce de movimento não autorizado. Por fim, Zhao et al. \cite{zhao2025biometric} exploram a implementação de algoritmos de autenticação biométrica em hardware embarcado, reforçando que a camada de software é crucial para impedir o acesso de usuários não autorizados.
+
+A preocupação com segurança patrimonial tem crescido consideravelmente nas últimas décadas, especialmente nas grandes cidades e em ambientes públicos, como universidades, locais de trabalho, transportes, academias e eventos. Objetos pessoais como bolsas, malas, mochilas, armários e até equipamentos de trabalho estão cada vez mais suscetíveis a furtos, motivando a busca por soluções práticas, acessíveis e eficientes para proteção desses bens~\cite{wang2018design}.
+
+Embora existam no mercado alguns dispositivos antifurto, muitas dessas soluções são projetadas para aplicações específicas, apresentam alto custo, grande volume ou exigem infraestrutura complexa de instalação e manutenção~\cite{haigune2024anti,zhu2021iot}. Dessa forma, tornam-se pouco viáveis para usuários que desejam uma solução simples, portátil e adaptável a diferentes contextos.
+
+Nesse cenário, os avanços da Internet das Coisas (IoT) e dos sistemas embarcados oferecem novas possibilidades para o desenvolvimento de soluções de segurança inteligentes. A IoT permite conectar sensores, microcontroladores e protocolos de comunicação em rede, possibilitando a criação de sistemas que monitoram eventos em tempo real e notificam os usuários remotamente~\cite{al2015internet,gupta2021iot}. Além disso, a miniaturização dos componentes eletrônicos e a popularização de plataformas como ESP8266 tornam possível construir sistemas portáteis, econômicos e de fácil implementação.
+
+Este trabalho propõe o desenvolvimento de um sistema antifurto genérico, que pode ser aplicado em diversos contextos, como bolsas, mochilas, gavetas, armários e outros compartimentos que demandem proteção contra abertura não autorizada. O sistema é composto por um sensor magnético (reed switch) que detecta a abertura, um leitor RFID que permite ao usuário armar ou desarmar o alarme por meio de cartões ou tags, um buzzer responsável pelo alerta sonoro, e um microcontrolador ESP8266 que, além de controlar os dispositivos, envia notificações via protocolo MQTT para informar o evento em tempo real.
+
+Na literatura, soluções semelhantes vêm sendo exploradas. O trabalho de~\cite{mustika2023development} demonstra a viabilidade de sistemas embarcados que combinam RFID, sensores magnéticos e envio de alertas via redes sociais, como Telegram. Outros estudos, como o de~\cite{shaik2022iot}, reforçam a importância da utilização do protocolo MQTT em sistemas de segurança, por sua leveza, velocidade e eficiência na comunicação de dados em ambientes IoT. Já no estudo ~\cite{abdulhayan2020iot}, reed switch, RFID e ESP 01 são implementados junto a IoT-based systems para realizar uma solução econômica para segurança de capacetes e de rental scooters.
+
+\section{Sistemas Anti-furto}
+
+Sistemas anti-furto são amplamente utilizados em contextos como segurança veicular, proteção de portas e janelas, e, mais recentemente, em itens pessoais como mochilas e malas. Eles variam de soluções simples com alarmes sonoros a sistemas sofisticados com sensores e conectividade remota. Entre os principais tipos, destacam-se:
+
+\begin{itemize}
+  \item \textbf{Alarmes sonoros convencionais:} emitem alertas audíveis ao detectar movimentações suspeitas ou aberturas indevidas.
+  \item \textbf{Sensores magnéticos (reed switch):} detectam a separação entre duas partes (ex: tampa e base), comuns em portas e janelas.
+  \item \textbf{Sensores de movimento (PIR):} identificam presença em ambientes monitorados, muito usados em residências.
+  \item \textbf{Sistemas com RFID ou tags inteligentes:} reconhecem usuários autorizados e controlam o acesso.
+  \item \textbf{Soluções baseadas em IoT (Wi-Fi, Bluetooth, LoRa, MQTT):} enviam alertas em tempo real para dispositivos remotos, permitindo monitoramento via aplicativos conectados à internet \cite{ramadhani2023design}.
+  \item \textbf{Sistemas com GPS:} utilizados para rastrear veículos ou objetos, indicando sua localização em caso de furto.
+\end{itemize}
+
+Neste projeto, propomos um sistema anti-furto para mochilas, utilizando um \textit{reed switch} posicionado no fecho da mochila para detectar sua abertura. O evento é interpretado por um microcontrolador ESP8266, que envia um alerta via protocolo MQTT a um dispositivo remoto, além de ativar um LED vermelho e um buzzer sonoro. O sistema conta ainda com um módulo RFID, permitindo que usuários autorizados desativem o alarme de forma discreta, evitando falsos positivos.
+
+
+\subsection{Reed switch}
+\rigel{explicar sobre o sensor a ser utilizado para a detecção de abertura de alguma coisa}
+
+The Reed Switch is a special type of electric switch, these are different from the usual, instead of having a physical contact to open or close the electrical circuit, the Reed Switch triggers by the use of magnetic forces. They can be used as two different states, the first being for when the magnet touches the switch and the second is when the magnet gets away from it. 
+
+The way these sensors work is quite interesting, there are two separate Reed Blades surrounded by a glass bulb and two pins on each side to connect on the protoboard, when a magnet gets close to the Reed Blades they both come together and the current is started, when it gets away the Blades are separated and the current stops.
+
+Reed switches based on microcontrollers are frequently used as a low-cost residential security system, usually doors or windows sensors \cite{}. The advantage of using these, is that it has a very low energy consumption compared to the usual switches, since it behaves like a mecanichal switch. It also has long durability, giving that it can still work even when there is dirt or humidity and other environmental agents, and it has zero mechanical desgaste, as there's no applied pressure.\cite{nguyen2018low} 
+
+\rigel{essa lista de itens pode ser inserida no parágrafo que descreve o protótipo criado}
+
+\subsection{Protocolo MQTT}
+\rigel{comunicação. tratar sobre o protocolo MQTT}
+
+MQTT stands for Message Queuing Telemetry Transport, it is a communication protocol such as HTTP but it is not used in the same way, HTTP protocols are often used for information trading between navigators and web servers. The MQTT is also for communication but it is used for IoT devices such as WI-FI connected light bulbs or mobility sensors. 
+
+In our project we are using the MQTT protocol to send notifications to the user, for when their bag is opened, that way the user can provide the certain response, such as getting back to it as soon as possible. The main purpose of all of this is safety, that´s why we strive to use the best ways to keep the user always updated.
+
+\section{The method}
+\rigel{iniciar com um parágrafo introdutório}
+In order to develop a eficient and low costing solution to the possible thefts in personal objects, it  was prepared a system based upon magnetic sensors and communication via MQTT. This section describes the methodology taken to conceive and implement the full system, detailing since the operating proposal to the physical prototype development. It has been opted to use a approach that uses from simple sensors, like reed switches and RFID, to technologies of embedded connectivity, like the ESP8266 module, allowing n 
+A fim de desenvolver uma solução eficiente e de baixo custo para a detecção de possíveis furtos em objetos pessoais, foi elaborado um sistema baseado em sensores magnéticos e comunicação via MQTT. Esta seção descreve a metodologia adotada para conceber e implementar tal sistema, detalhando desde a proposta de funcionamento até o desenvolvimento do protótipo físico. Optou-se por uma abordagem que alia sensores simples, como reed switches e RFID, a tecnologias de conectividade embarcada, como o módulo ESP8266, permitindo notificações em tempo real e controle de ativação por cartão. A seguir, são apresentadas as etapas do projeto, incluindo o funcionamento do sistema proposto e a composição do protótipo desenvolvido.
+
+
+\subsection{Sistema proposto}
+\rigel{detalhar o passo a passo para a detecção de possíveis furtos}
+A proposta desse sistema é a detecção de possíveis furtos a partir da abertura da mochila. Esse sistema poderia ser aplicado futuramente em diferentes aplicações, como portas, etc. No exemplo da mochila, um imã estará presente em um dos lados do zíper, enquanto o reed switch estará no outro, detectando o imã. Ao ser aberto, o reed switch deixará de ser energizado pelo imã e enviará uma notificação de abertura da mochila via MQTT para o usuário, além de sonar um buzzer. Para ligar e desligar o sistema utilizamos um RFID, onde o usuário terá o cartão com permissão para desligar e ligar todo o sistema.
+
+\subsection{Protótipo criado}
+\rigel{Inserir a figura do protótipo e descrever em um parágrafo o protótipo criado}
+
+\begin{figure}
+  \centering
+  \includegraphics[angle=270, scale=0.25]{pics/sistema.jpg}
+  \caption{Imagem do protótipo montado}
+  \label{fig:reed_abertura}
+\end{figure}
+
+O sistema é composto pelos seguintes componentes:
+\begin{itemize}
+    \item 1x Reed switch (sensor magnético)
+    \item 1x Ímã permanente pequeno
+    \item 1x LED vermelho
+    \item 1x LED azul
+    \item 1x Resistor de 220$\Omega$
+    \item 1x Buzzer
+    \item 1x Protoboard
+    \item 1x ESP8266
+    \item 1x Módulo de RFID-RC522
+    \item 1x cartão RFID
+    \item Cabos jumper
+    \item Fonte de alimentação USB
+\end{itemize}
+
+Ao iniciar o sistema usando o cartão com RFID, o LED azul acenderá, indicando que o sistema está ligado. Com o imã próximo ao reed switch, o LED vermelho estará desligado, indicando que o circuito está fechado. Ao afastar o imã do reed switch, o LED vermelho acenderá, indicando que a mochila está aberta, o buzzer sonará, e o MQTT enviará uma mensagem para o broker. Para desligar o sistema, o usuário deve aproximar o cartão com RFID do circuito, o que desligará o LED azul, e enviará uma mensagem para o broker informando esse desligamento do sistema, permitindo que o usuário abra sua mochila sem alertas.
+
+\section{Resultados}
+Para avaliar o funcionamento do sistema, foram realizados dois tipos de testes de desempenho. O primeiro consistiu em determinar a distância mínima entre o ímã e o reed switch necessária para acionar a comutação do estado do circuito. Observou-se que, quando o reed switch está inicialmente fechado, a abertura ocorre ao afastar o ímã a uma distância aproximada de 2 cm como mostrado na Figura~\ref{fig:reed_abertura}. Por outro lado, quando o circuito se encontra aberto, o fechamento é detectado quando o ímã se aproxima a cerca de 1,5 cm do sensor ~\ref{fig:reed_closure}. Esses valores indicam uma leve diferença de sensibilidade entre os momentos de abertura e fechamento, o que pode ser atribuído à histerese no comportamento magnético do reed switch.
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}{0.25\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{pics/2cm.jpg}
+    \caption{Abertura do reed switch a 2 cm.}
+    \label{fig:reed_abertura}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.25\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{pics/15cm.jpg}
+    \caption{Fechamento do reed switch a 1,5 cm.}
+    \label{fig:reed_fechamento}
+  \end{subfigure}
+  \caption{Comportamento do reed switch em diferentes distâncias do ímã.}
+  \label{fig:reed_completo}
+\end{figure}
+
+Também foi desenvolvido um experimento para quantificar o tempo de resposta do sistema. Para isso, foi medido o tempo em que o circuito permanece aberto entre a separação e reaproximação de um ímã. Cada ciclo de abertura e fechamento foi considerado um evento, e os tempos de abertura foram armazenados para posterior análise estatística. Durante os testes, foram realizados 45 movimentos manuais com o ímã, resultando em 50 eventos detectados, o que indica a ocorrência de detecções múltiplas ou ruído possivelmente causado por instabilidades na movimentação (whiplash) ou bouncing do sensor. As medidas obtidas apresentaram média de 447,22 ms, desvio padrão de 464,07 ms, tempo mínimo de 68 ms e máximo de 2961 ms, refletindo a grande variação nos tempos de interação. Esses dados indicam a necessidade de implementação de mecanismos de filtragem ou temporização mínima entre eventos, de forma a garantir maior precisão na detecção e maior confiabilidade nas medições.
+
+
+\section{Conclusões}
+Este trabalho demonstrou a viabilidade de um sistema anti-furto embarcado para mochilas, utilizando componentes de baixo custo, como reed switch, RFID e o microcontrolador ESP8266, aliados ao protocolo MQTT para envio de notificações em tempo real. Os testes realizados indicaram que o sistema é funcional e capaz de detectar tentativas de abertura não autorizadas, com acionamento de alarme sonoro e sinalização luminosa.
+
+Embora atualmente as notificações sejam enviadas apenas ao broker MQTT, o sistema pode ser facilmente expandido para encaminhar alertas diretamente ao smartphone do usuário, por meio de aplicativos integrados. Também estão previstas melhorias como a miniaturização do circuito, integração com sensores mais precisos, e adaptação ao design físico de mochilas comerciais, visando ampliar a usabilidade e discrição da solução. Também é possível prever a aplicação do sistemas para outras utilizações além das mochilas.
+
+Dessa forma, o projeto avança na direção de um sistema de segurança pessoal portátil, inteligente e adaptável, com potencial para aplicação em diversos cenários do cotidiano.
+
+
+
+% \begin{thebibliography}{99}
+% \bibitem{ref1} L. Lamport, \textit{A Document Preparation System: \LaTeX, User's
+% Guide and Reference Manual}. Addison Wesley Publishing Company,
+% 1986.
+% \bibitem{ref2} F. C. Silva e J. J. Sousa, ``This reference is only an example," ~\textit{Journal of examples}, v. 5, pp. 52--55, May
+% 1999.
+% \end{thebibliography}
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\rigel{podemos ter 3 páginas, ou seja, podemos ter um número bem razoável de referência (eu diria mais de 10 referências seria o mínimo para um artigo de 3 páginas)}
+
+\end{document}

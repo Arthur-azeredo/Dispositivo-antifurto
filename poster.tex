@@ -1,0 +1,244 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Modelo Latex para pôster do SBrT'24
+%
+% v1: Diego da Silva de Medeiros - IFSC
+% v2: Leonardo Lira Ramalho - UFPA
+% V3: Vicente Angelo de Sousa Junior - UFRN
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%    PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[a0,portrait]{a0poster}
+
+\usepackage{multicol} % This is so we can have multiple columns of text side-by-side
+\columnsep=100pt % This is the amount of white space between the columns in the poster
+\columnseprule=3pt % This is the thickness of the black line between the columns in the poster
+\usepackage{fancybox}
+\usepackage[svgnames]{xcolor} % Specify colors by their 'svgnames', for a full list of all colors available see here: http://www.latextemplates.com/svgnames-colors
+
+\usepackage{epsfig}
+\usepackage{pdfpages}
+\usepackage{cite}
+\usepackage{color}
+\usepackage{colortbl}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb}
+\usepackage{soul}
+\usepackage{amsfonts}
+%\usepackage{mathtools}
+\usepackage[normalem]{ulem}
+%\graphicspath{{fig/}}
+%\usepackage{soul}
+\usepackage{booktabs}
+\usepackage{color}
+\usepackage{placeins}
+\usepackage{upgreek}
+\usepackage[utf8]{inputenc}
+\usepackage{orcidlink}
+\usepackage[hidelinks]{hyperref}
+\usepackage[export]{adjustbox}
+\usepackage{graphicx} % Required for including images
+\usepackage{booktabs} % Top and bottom rules for table
+\usepackage[font=small,labelfont=bf]{caption} % Required for specifying captions to tables and figures
+\usepackage{amsfonts, amsmath, amsthm, amssymb} % For math fonts, symbols and environments
+\usepackage{wrapfig} % Allows wrapping text around tables and figures
+\usepackage[framemethod=TikZ]{mdframed}
+\usepackage{lipsum}
+\usepackage{titlesec} % Modify titles
+\usepackage{subcaption}
+
+\newcommand{\ds}{\displaystyle}
+\newcommand {\bo}[1]{\textbf{#1}}
+\newcommand{\pa}[1]{\left({#1}\right)}
+\newcommand{\co}[1]{\left[{#1}\right]}
+\newcommand{\ch}[1]{\left\{{#1}\right\}}
+
+\titleformat{\section}{\color{white}\normalfont\Large\bfseries}{\color{white}\thesection}{1em}{\colorbox{SteelBlue}}{}
+
+\setlength{\columnseprule}{0pt}
+\mdfdefinestyle{MyFrame}{%
+    linecolor=SteelBlue,
+    outerlinewidth=2pt,
+    roundcorner=50pt,
+    innertopmargin=\baselineskip,
+    innerbottommargin=\baselineskip,
+    innerrightmargin=20pt,
+    innerleftmargin=20pt,
+    backgroundcolor=white!50!white}
+
+\begin{document}
+\begin{mdframed}[style=MyFrame]
+%----------------------------------------------------------------------------------------
+%    POSTER HEADER 
+%----------------------------------------------------------------------------------------
+
+% The header is divided into two boxes:
+% The first is 75% wide and houses the title, subtitle, names, university/organization and contact information
+% The second is 25% wide and houses a logo for your university/organization or a photo of you
+% The widths of these boxes can be easily edited to accommodate your content as you see fit
+\begin{minipage}[b]{0.33\linewidth}
+\raggedright
+\includegraphics[width=4cm,valign=t]{logo_sbrt_hd.png}
+\end{minipage}
+%
+\begin{minipage}[b]{0.33\linewidth}
+\centering
+\includegraphics[width=20cm,valign=t]{img_sbrt25_poster.png}
+\end{minipage}
+% 
+\begin{minipage}[b]{0.33\linewidth}
+\raggedleft
+\includegraphics[width=5cm,valign=t]{brasao_UFRN.png}
+\end{minipage}\\
+
+\vspace{3cm}
+\begin{minipage}[h]{0.98\linewidth}
+\centering \huge \color{SteelBlue} \textbf{IoT-Based Anti-Theft Alarm Using Reed Switch and MQTT Protocol} \color{Black}\\ % Title
+\Large \textbf{Paula Luiza Rocha de Oliveira\textsuperscript{1}, Guilherme Pinto Weil Bastos\textsuperscript{1}, Gabriel Lacerda da Fontoura\textsuperscript{1}, Maria Giulia Pessanha\textsuperscript{1}, William Fagundes\textsuperscript{1}, Rigel P. Fernandes\textsuperscript{1}\orcidlink{0000-0001-5269-2342}, and Clayton J. A. Silva\textsuperscript{1}}\\ % Author(s)
+\normalsize \textsuperscript{1}Computer and the Software Engineering programs at the (Centro Universitário IBMEC, Rio de Janeiro, Brazil)\\ %[-0.5cm] % University/organization
+paulalro8@gmail.com, gui.weil90@gmail.com, gabriellacerdadafontoura@gmail.com, mgpessanh@gmail.com, @gmail.com, rigelfernandes@gmail.com, clayton.silva@ibmec.edu.br\\
+\end{minipage}
+\vspace{0.5cm} % A bit of extra whitespace between the header and poster content
+
+%----------------------------------------------------------------------------------------
+
+\begin{multicols}{2} % This is how many columns your poster will be broken into, a portrait poster is generally split into 2 columns
+
+
+%----------------------------------------------------------------------------------------
+%    ABSTRACT
+%----------------------------------------------------------------------------------------
+
+\section{Abstract}
+The objective of this project is to design an intelligent anti-theft system.
+The system employs a magnetic sensor to detect unauthorized openings.
+When the system is activated and an opening is detected, the system interprets this as a potential theft attempt and triggers an alarm using MQTT protocol.
+The user can disable the alarm using an RFID card or the front-end interface, ensuring it is only active when desired.
+The system detects openings with distances of 2 cm.
+
+%----------------------------------------------------------------------------------------
+%    INTRODUCTION
+%----------------------------------------------------------------------------------------
+
+\section{Introduction}\label{section:1}
+
+The increasing vulnerability of personal belongings in public spaces has raised the demand for practical and affordable security systems. Existing commercial devices are often costly, bulky, or application-specific, making them unsuitable for everyday use. Advances in IoT and embedded systems now enable the integration of sensors, microcontrollers, and wireless protocols to provide real-time, low-cost, and portable security solutions.
+This work presents an anti-theft alarm system based on reed switches, ESP8266, and MQTT protocol, designed primarily for backpacks but adaptable to other contexts.
+
+%----------------------------------------------------------------------------------------
+%    OBJECTIVES
+%----------------------------------------------------------------------------------------
+
+
+\section{Development}
+\label{sec: II}
+The system is designed to detect potential theft by identifying unauthorized opennigs.
+Although the current implementation targets backpacks, the system can be adapted for other applications such as doors and drawers.
+In this setup, a magnet is placed on one side of the zipper and a reed switch on the other.
+When the zipper is opened, the magnet moves away from the switch, triggering a notification via MQTT and activating a buzzer.
+The system is armed and disarmed using an RFID card held by the authorized user.
+
+\subsection{Prototype}
+
+\begin{figure}
+  \centering
+  \includegraphics[angle=270, scale=0.21]{pics/sistema.jpg}
+  \caption{Image of the assembled prototype.}
+  \label{fig: prototype}
+\end{figure}
+
+\autoref{fig: prototype} depicts the prototype that is composed of the following components:
+1x Reed switch (magnetic sensor),
+1x Small permanent magnet,
+1x Red LED,
+1x Blue LED,
+1x 220$\Omega$ resistor,
+1x Buzzer,
+1x Breadboard,
+1x ESP8266 microcontroller,
+1x RFID-RC522 module,
+1x RFID card,
+Jumper wires,
+USB power supply
+
+As the system is activated using the RFID card, the blue LED turns on, indicating that the system is armed.
+With the magnet close to the reed switch, the red LED remains off, meaning the circuit is closed.
+If the magnet is moved away from the reed switch, the red LED turns on, indicating the backpack has been opened, the buzzer is triggered, and an MQTT message is sent to the broker.
+To disarm the system, the user must present the RFID card again, which turns off the blue LED and sends a disarm notification to the broker.
+
+The microcontroller's embedded C code for the system comprises 157 lines. Based on current Brazilian market prices for the prototype components, including a 3.7V LiPo battery, the estimated system cost ranges from US20toUS45.
+
+For prolonged operation, the ESP8266—the system's primary power consumer—utilizes two distinct modes: active and Deep Sleep. In active mode, particularly when Wi-Fi is enabled, current consumption ranges from 80mA to 150mA. Conversely, Deep Sleep mode offers significantly reduced power draw, consuming approximately 20µA (0.02mA). In a practical scenario where the system remains active for 12 continuous hours (e.g., when the user is away from home) and then transitions to Deep Sleep for the subsequent 12 hours, a 3.7V, 2000mAh LiPo battery is estimated to power the system for approximately 2.5 days.
+
+\subsection{Interface}
+
+To enable direct communication with the user, a graphical user interface was developed using JavaScript, allowing real-time monitoring of the device's status.
+\autoref{fig: front-end interface} shows the interface that enables users to activate or deactivate the system without requiring the RFID card, provides immediate alerts when a security breach is detected, and displays a comprehensive log of violations, including the date and time of each unauthorized attempt to open the backpack. Additionally, the system offers an option to export the violation history for further analysis, thereby enhancing its practical utility and contributing to more rigorous monitoring of security events.
+
+\begin{figure}[h]
+  \centering
+  \begin{subfigure}{0.42\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{pics/sist_ativado.png}
+    \caption{Software interface when the system is activated.}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.42\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{pics/sist_violado.jpg}
+    \caption{Software interface when the system is violated.}
+  \end{subfigure}
+  \caption{Software interface for the prototype.}
+  \label{fig: front-end interface}
+\end{figure}
+
+\section{Results}
+\label{sec: IV}
+To evaluate the system's performance, two types of tests were conducted. The first test aimed to determine the minimum distance between the magnet and the reed switch required to trigger a change in the circuit state.
+It was observed that when the reed switch is initially closed, it opens as the magnet is moved approximately 2~cm away, as shown in~\autoref{fig:reed_completo} (a).
+Conversely, when the circuit is open, it closes when the magnet is brought to approximately 1.5~cm from the sensor (\autoref{fig:reed_completo} (b)).
+These values indicate a slight difference in sensitivity between the opening and closing states, which may be attributed to magnetic hysteresis in the reed switch behavior.
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}{0.18\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{pics/2cm.jpg}
+    \label{fig:reed_abertura}
+    \caption{}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.18\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{pics/15cm.jpg}
+    \label{fig:reed_fechamento}
+    \caption{}
+  \end{subfigure}
+  \caption{Behavior of the reed switch at different distances from the magnet.}
+  \label{fig:reed_completo}
+\end{figure}
+
+\section{Conclusion}
+\label{sec: V}
+
+While this anti-theft solution offers a low-cost approach, its practical application is limited; it isn't a  guaranteed daily defense. For instance, the monitored object could easily be removed from the owner's line of sight, or even opened by other means (like a backpack being sliced), rendering any notification irrelevant. Nevertheless, this work serves as a valuable foundational model for future improvements and presents a budget-friendly solution applicable in specific, though not all, scenarios.
+
+This project demonstrated the viability of an embedded anti-theft system using low-cost components such as reed switches, RFID, and the ESP8266 microcontroller, integrated with the MQTT protocol for real-time notifications.
+The tests confirmed that the system is capable of reliably detecting unauthorized access and triggering audible and visual alarms.
+Additional improvements include circuit miniaturization, the integration of more precise sensors, and adaptation to commercial backpack designs.
+Overall, the project presents a promising step toward a portable, intelligent, and adaptable personal security solution suitable for various everyday scenarios.
+
+\section*{Acknowledgments}
+This work was partially supported by the Centro Universitário IBMEC, Rio de Janeiro, Brazil.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{multicols}
+\begin{center}
+\color{SteelBlue}{SBrT 2025 - Natal, RN - 29 de setembro a 02 de Outubro de 2025}
+\end{center}
+\end{mdframed}
+\end{document}
